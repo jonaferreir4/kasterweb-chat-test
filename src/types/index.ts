@@ -1,7 +1,9 @@
+export type TicketStatus = 'open' | 'closed' | 'pending';
+
 export interface User {
   id: string;
   name: string;
-  avatar: string;
+  avatarUrl: string;
 }
 
 export interface Message {
@@ -15,7 +17,8 @@ export interface Message {
 export interface Ticket {
   id: string;
   customerName: string;
-  status: 'open' | 'closed';
+  status: TicketStatus;
   lastMessage: string;
   unreadCount: number;
+  updatedAt: string;
 }
