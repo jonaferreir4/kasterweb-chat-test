@@ -40,6 +40,15 @@ export function useChat() {
       t.id.includes(searchTerm),
   );
 
+ const deleteTicket = async (ticketId: string) => {
+    setTickets((prev) => prev.filter((t) => t.id !== ticketId));
+    if (selectedTicket?.id === ticketId) {
+      setSelectedTicket(null);
+      setMessages([]);
+    }
+    await chatService.deleteTicket(ticketId);
+  };
+
   return {
     tickets: filteredTickets,
     setSearchTerm,
@@ -49,5 +58,6 @@ export function useChat() {
     loadingTickets,
     loadingMessages,
     sendMessage,
+    deleteTicket,
   };
 }
