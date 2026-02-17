@@ -26,7 +26,7 @@ export function ChatSidebar({
     <div className="flex flex-col h-full">
       <div className="p-4 border-b border-gray-200 bg-white shrink-0">
         <h1 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-          <MessageSquare className="text-blue-600" /> K-Chat
+          <MessageSquare className="text-blue-600" /> Kaster-Chat
         </h1>
         <div className="relative">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
