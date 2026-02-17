@@ -10,7 +10,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Send, Paperclip, ArrowLeft } from "lucide-react";
+import { Send, Paperclip, ArrowLeft, FileText, X } from "lucide-react";
 import { MessageBubble } from "./message-bubble";
 import type { Ticket, Message } from "../../types";
 
@@ -24,16 +24,43 @@ interface ChatWindowProps {
 
 export function ChatWindow({ ticket, messages, isLoading, onSendMessage, onBack }: ChatWindowProps) {
   const [inputText, setInputText] = useState("");
+  const [attachment, setAttachment] = useState<File | null>(null); 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  const handleSend = () => {
-    if (!inputText.trim()) return;
-    onSendMessage(inputText);
+ const handleSend = () => {
+    if (!inputText.trim() && !attachment) return;
+
+    let finalMessage = inputText;
+    if (attachment) {
+      finalMessage = attachment.name + (inputText ? `\n${inputText}` : ""); 
+    }
+
+    onSendMessage(finalMessage);
     setInputText("");
+    setAttachment(null);
+    
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setAttachment(e.target.files[0]);
+    }
+  };
+
+  const removeAttachment = () => {
+    setAttachment(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   const getStatusStyles = (status: string) => {
@@ -89,6 +116,35 @@ export function ChatWindow({ ticket, messages, isLoading, onSendMessage, onBack 
       </ScrollArea>
 
       <div className="p-4 bg-white border-t border-gray-200 shrink-0">
+        <input 
+          type="file" 
+          ref={fileInputRef} 
+          onChange={handleFileSelect} 
+          className="hidden" 
+        />
+
+        {attachment && (
+          <div className="flex items-center gap-2 mb-3 bg-blue-50 border border-blue-100 p-2 rounded-lg w-fit animate-in fade-in slide-in-from-bottom-2">
+            <div className="bg-white p-1.5 rounded-md shadow-sm">
+              <FileText className="w-4 h-4 text-blue-600" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-xs font-medium text-blue-900 truncate max-w-[200px]">
+                {attachment.name}
+              </span>
+              <span className="text-[10px] text-blue-600">
+                {(attachment.size / 1024).toFixed(1)} KB
+              </span>
+            </div>
+            <button 
+              onClick={removeAttachment}
+              className="ml-2 p-1 hover:bg-blue-200 rounded-full transition-colors"
+            >
+              <X className="w-3 h-3 text-blue-700" />
+            </button>
+          </div>
+        )}
+
         <form
           className="flex items-center gap-2 max-w-4xl mx-auto bg-gray-50 p-2 rounded-xl border border-gray-200 focus-within:ring-2 focus-within:ring-blue-100 focus-within:border-blue-400 transition-all shadow-sm"
           onSubmit={(e) => { e.preventDefault(); handleSend(); }}
@@ -101,6 +157,7 @@ export function ChatWindow({ ticket, messages, isLoading, onSendMessage, onBack 
                   variant="ghost" 
                   size="icon"
                   className="text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-full h-10 w-10 shrink-0"
+                  onClick={() => fileInputRef.current?.click()}
                 >
                   <Paperclip className="w-5 h-5" />
                 </Button>
@@ -122,7 +179,7 @@ export function ChatWindow({ ticket, messages, isLoading, onSendMessage, onBack 
             type="submit" 
             size="icon" 
             className="h-10 w-10 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm shrink-0" 
-            disabled={!inputText || ticket.status === "Fechado"}
+            disabled={(!inputText && !attachment) || ticket.status === "Fechado"}
           >
             <Send className="w-5 h-5" />
           </Button>
