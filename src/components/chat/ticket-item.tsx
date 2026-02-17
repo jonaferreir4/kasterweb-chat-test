@@ -30,9 +30,9 @@ interface TicketItemProps {
 
 export function TicketItem({ ticket, isSelected, onClick, deleteTicket }: TicketItemProps) {
   const statusColor = {
-    open: 'bg-green-500',
-    pending: 'bg-yellow-500',
-    closed: 'bg-gray-400'
+    Aberto: 'bg-green-500',
+    Pendente: 'bg-yellow-500',
+    Fechado: 'bg-gray-400'
   }[ticket.status];
 
   return (
