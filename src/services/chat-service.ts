@@ -24,6 +24,12 @@ export const chatService = {
     return localMessages.filter(msg => msg.ticketId === ticketId);
   },
 
+  deleteTicket: async (ticketId: string): Promise<void> => {
+    await simulateDelay();
+    localTickets = localTickets.filter(t => t.id !== ticketId);
+    localMessages = localMessages.filter(m => m.ticketId !== ticketId);
+  },
+
   sendMessage: async (ticketId: string, text: string): Promise<Message> => {
     await simulateDelay();
 
