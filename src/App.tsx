@@ -17,8 +17,11 @@ function App() {
     deleteTicket,
   } = useChat();
 
+  const isChatOpen = !!selectedTicket;
+
   return (
     <ChatLayout
+    isChatOpen={isChatOpen}
       sidebar={
         <ChatSidebar
           tickets={tickets}
@@ -36,6 +39,7 @@ function App() {
             messages={messages}
             isLoading={loadingMessages}
             onSendMessage={sendMessage}
+            onBack={() => setSelectedTicket(null)}
           />
         ) : (
           <ChatEmptyState />
