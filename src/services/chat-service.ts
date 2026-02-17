@@ -1,19 +1,20 @@
 import type { Ticket, Message, TicketStatus } from '../types';
-import { mockTickets, mockMessages, currentUser } from '../data/mock-data';
+import initialData from '../data/mock-data.json'; 
 
 const simulateDelay = () => {
-  const ms = Math.floor(Math.random() * 500) + 300;
+  const ms = Math.floor(Math.random() * 400) + 200;
   return new Promise(resolve => setTimeout(resolve, ms));
 };
 
-let localTickets = [...mockTickets];
-let localMessages = [...mockMessages];
+let localTickets: Ticket[] = [...initialData.tickets] as Ticket[];
+let localMessages: Message[] = [...initialData.messages] as Message[];
+const currentUser = initialData.currentUser;
 
 export const chatService = {
 
   getTickets: async (): Promise<Ticket[]> => {
     await simulateDelay();
-    return localTickets.sort((a, b) => {
+    return [...localTickets].sort((a, b) => {
       if (b.unreadCount !== a.unreadCount) return b.unreadCount - a.unreadCount;
       return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
     });
