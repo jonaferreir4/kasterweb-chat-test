@@ -1,4 +1,4 @@
-export type TicketStatus = 'open' | 'closed' | 'pending';
+export type TicketStatus = 'Aberto' | 'Fechado' | 'Pendente';
 
 export interface User {
   id: string;

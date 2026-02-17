@@ -1,18 +1,25 @@
 import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
 interface ChatLayoutProps {
   sidebar: ReactNode;
   chatWindow: ReactNode;
+  isChatOpen: boolean;
 }
 
-export function ChatLayout({ sidebar, chatWindow }: ChatLayoutProps) {
+export function ChatLayout({ sidebar, chatWindow, isChatOpen }: ChatLayoutProps) {
   return (
-    <div className="flex h-screen bg-white overflow-hidden">
-      <aside className="w-80 border-r border-gray-200 flex flex-col bg-gray-50/50">
+    <div className="flex h-screen w-full bg-white overflow-hidden">
+      <aside className={cn(
+        "flex-col border-r border-gray-200 bg-gray-50/50 w-full md:w-80 md:flex shrink-0 transition-all",
+        isChatOpen ? "hidden md:flex" : "flex"
+      )}>
         {sidebar}
       </aside>
-      
-      <main className="flex-1 flex flex-col relative">
+      <main className={cn(
+        "flex-col relative min-w-0 overflow-hidden flex-1",
+        !isChatOpen ? "hidden md:flex" : "flex"
+      )}>
         {chatWindow}
       </main>
     </div>
